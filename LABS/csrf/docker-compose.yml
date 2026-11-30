@@ -1,0 +1,39 @@
+services:
+  app:
+    build: .
+    container_name: TB_CSRF-php
+    env_file:
+      - .env
+    ports:
+      - "${LOCALHOST_APP_HOST}:${LOCALHOST_APP_PORT}:${DOCKER_APP_PORT}"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_DATABASE: websec_csrf
+      DB_USERNAME: websec
+      DB_PASSWORD: websec
+    volumes:
+      - ./lab_src:/var/www/html/lab_src
+
+  attacker:
+    image: nginx:alpine
+    container_name: TB_CSRF-attacker
+    ports:
+      - "${LOCALHOST_ATTACKER_HOST}:${LOCALHOST_ATTACKER_PORT}:${DOCKER_ATTACKER_PORT}"
+    volumes:
+      - ./attacker_src:/usr/share/nginx/html:ro
+
+  db:
+    image: postgres:16
+    container_name: TB_CSRF-sql
+    restart: always
+    environment:
+      POSTGRES_DB: websec_csrf
+      POSTGRES_USER: websec
+      POSTGRES_PASSWORD: websec
+    ports:
+      - "${LOCALHOST_DB_HOST}:${LOCALHOST_DB_PORT}:${DOCKER_DB_PORT}"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql

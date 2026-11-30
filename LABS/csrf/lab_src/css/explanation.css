@@ -1,0 +1,76 @@
+/* -----------------------
+   Lab Introduction
+----------------------- */
+
+.lab-introduction {
+    display: flex;
+    flex-direction: column;
+    gap: 1vh;
+}
+
+.lab-title {
+    line-height: 1;
+}
+
+.lab-title,
+.lab-description {
+    color: var(--color-white);
+}
+
+/* -----------------------
+   Lab Explanation
+----------------------- */
+
+#lab-example-explanation {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+
+    width: 100%;
+    min-height: 0;
+    max-height: 100%;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 1em;
+    gap: 0.5vw;
+
+    border-radius: 15px;
+    background-color: var(--color-cream);
+}
+
+/* -----------------------
+       Code Examples
+----------------------- */
+
+#lab-example-explanation code {
+    display: block;
+    width: fit-content;
+    height: fit-content;
+
+    color: var(--color-white);
+    background-color: var(--color-secondary);
+    padding: .5vw;
+    margin: 0;
+    text-indent: 0;
+    white-space: pre-wrap;
+}
+
+#lab-example-explanation pre {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    align-items: center;
+
+    margin: 1.5vw 0;
+    width: 100%;
+}
+
+/* -----------------------
+      Transfer Endpoint
+----------------------- */
+
+#transfer-endpoint {
+    font-size: 1.2em;
+}

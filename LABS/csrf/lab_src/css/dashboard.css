@@ -1,0 +1,150 @@
+#dashboard {
+    width: 50vw;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 16px;
+    color: #1f2937;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+}
+
+.dashboard-header h2 {
+    margin: 5px 0;
+    font-size: 24px;
+}
+
+.dashboard-subtitle,
+.form-subtitle {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.account-icon {
+    background: #eff6ff;
+    border-radius: 50%;
+    padding: 15px;
+    font-size: 24px;
+}
+
+.balance-card {
+    background: #172554;
+    color: white;
+    padding: 22px 25px;
+    border-radius: 12px;
+    margin-bottom: 25px;
+}
+
+.balance-card p {
+    color: #bfdbfe;
+    font-size: 14px;
+    margin: 0;
+}
+
+.balance-card h1 {
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.balance-card span {
+    color: #bfdbfe;
+    font-size: 12px;
+}
+
+.transfer-form-container {
+    border-top: 1px solid #e5e7eb;
+    padding-top: 20px;
+}
+
+.transfer-form-container h3 {
+    margin: 0 0 5px;
+}
+
+.form-subtitle {
+    margin-bottom: 20px;
+}
+
+.transfer-form-container form {
+    display: flex;
+    align-items: flex-end;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    flex: 1;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: bold;
+    color: #374151;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #2563eb;
+}
+
+.transfer-button {
+    padding: 12px 20px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.transfer-button:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 650px) {
+    #dashboard {
+        width: 95%;
+        padding: 20px;
+        margin: 20px auto;
+    }
+
+    .transfer-form-container form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .transfer-button {
+        width: 100%;
+    }
+
+    .balance-card h1 {
+        font-size: 30px;
+    }
+}

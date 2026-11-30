@@ -1,0 +1,289 @@
+/* -----------------------
+       Pages Styling
+----------------------- */
+
+.example-container {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    overflow: hidden;
+
+    padding: 1em;
+
+    border-radius: 15px;
+    background-color: var(--color-cream);
+}
+
+.realtime-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 1em;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.realtime-panel h1 {
+    line-height: 1;
+}
+
+.vertical-separator {
+    width: 0.5%;
+    height: inherit;
+
+    margin: 0 3%;
+    padding: 0;
+
+    border-radius: 15px;
+    background-color: var(--color-secondary);
+}
+
+.input-panel {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 30%;
+    align-self: stretch;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.input-panel-top {
+    display: flex;
+    flex-direction: column;
+    gap: 1em;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+.input-panel-top h1 {
+    line-height: 1;
+}
+
+.input-panel-bottom {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 0;
+}
+
+#input {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5em;
+}
+
+#input input,
+#input select,
+#input button {
+    height: 1.5vw;
+}
+
+realtime-posts {
+    margin: 1vw 0;
+    padding: 0.5em;
+}
+
+#payloads-list {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    border-radius: 5px;
+
+    margin: 0.75em 0;
+    padding: 0.75em;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    box-sizing: border-box;
+
+    word-break: break-word;
+    white-space: normal;
+
+    background-color: var(--color-main);
+}
+
+#payloads-list p{
+    color: white;
+}
+
+#payloads-list p:first-child {
+    margin-bottom: 0.75vw;
+}
+
+#payloads-list p:last-child {
+    margin-top: 0.75vw;
+}
+
+#payloads-list p:not(:first-child):not(:last-child) {
+    margin: 0.75em 0;
+}
+
+#more-info {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+
+    height: fit-content;
+}
+
+#more-info div {
+    width: fit-content;
+    height: fit-content;
+
+    border: 1rem solid var(--color-main);
+    border-radius: 5px;
+
+    background-color: var(--color-main);
+    text-align: center;
+}
+
+#more-info a {
+    font-size: 1rem;
+    color: var(--color-white);
+}
+
+.stored-xss-p {
+    margin: 0;
+    padding: 0;
+
+    color: var(--color-cream);
+}
+
+/* -----------------------
+       Profile Card
+----------------------- */
+
+#profile-card {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.panel-title,
+.result-text {
+    color: black;
+}
+
+/* -----------------------
+       Realtime Posts
+----------------------- */
+
+realtime-posts {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 0;
+
+    height: 0;
+    min-height: 0;
+    min-width: 0;
+
+    margin: 0.75em 0;
+    padding: 0.75em;
+    gap: 0.75em;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    box-sizing: border-box;
+    background-color: var(--color-main);
+}
+
+.post {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1em;
+
+    flex-shrink: 0;
+    width: 100%;
+
+    padding: 0.85em 1em;
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 6px;
+
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+
+    transition: background-color 0.2s ease;
+}
+
+.post:hover {
+    background-color: var(--color-main);
+}
+
+.post-top {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35em;
+
+    min-width: 0;
+    flex: 1;
+}
+
+.post-top h3 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-cream);
+}
+
+.post-top p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.post-top .post-body {
+    margin-top: 0.4em;
+
+    font-size: 0.95rem;
+    color: var(--color-white);
+
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+}
+
+.post-bot {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.post-bot button {
+    padding: 0.45em 0.8em;
+
+    border: 1px solid var(--color-highlighted);
+    border-radius: 4px;
+
+    background-color: var(--color-danger-bg);
+    color: var(--color-white);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.post-bot button:hover {
+    background-color: var(--color-highlighted);
+}
+
+.post-bot button:active {
+    transform: scale(0.97);
+}

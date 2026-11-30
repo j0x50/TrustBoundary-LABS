@@ -1,0 +1,31 @@
+services:
+  app:
+    build: .
+    container_name: TB_XSS-php
+    env_file:
+      - .env
+    ports:
+      - "${LOCALHOST_APP_HOST}:${LOCALHOST_APP_PORT}:${DOCKER_APP_PORT}"
+    depends_on:
+      - db
+    environment:
+      DB_HOST: ${DOCKER_DB_HOST}
+      DB_PORT: ${DOCKER_DB_PORT}
+      DB_DATABASE: ${DOCKER_DB_DATABASE}
+      DB_USERNAME: ${DOCKER_DB_USERNAME}
+      DB_PASSWORD: ${DOCKER_DB_PASSWORD}
+    volumes:
+      - ./lab_src:/var/www/html/lab_src
+
+  db:
+    image: postgres:16
+    container_name: TB_XSS-sql
+    restart: always
+    environment:
+      POSTGRES_DB: ${DOCKER_DB_DATABASE}
+      POSTGRES_USER: ${DOCKER_DB_USERNAME}
+      POSTGRES_PASSWORD: ${DOCKER_DB_PASSWORD}
+    ports:
+      - "${LOCALHOST_DB_HOST}:${LOCALHOST_DB_PORT}:${DOCKER_DB_PORT}"
+    volumes:
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql

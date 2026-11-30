@@ -1,0 +1,108 @@
+:root {
+    --header-height: 12.5vh;
+    --footer-height: 7.5vh;
+
+    /* Color Variables */
+    --color-main: #5E3055;
+    --color-secondary: #4E1B44;
+    --color-cream: #E2FCEF;
+    --color-white: white;
+    --color-highlighted: #c00;
+    --color-danger-bg: rgba(255, 0, 0, 0.15);
+}
+
+/* -----------------------
+   General Configuration
+----------------------- */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+
+    font-family: system-ui, sans-serif;
+    background-color: var(--color-main);
+}
+
+a {
+    text-decoration: none;
+}
+
+/* -----------------------
+       Footer Styling
+----------------------- */
+
+.footer {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: var(--footer-height);
+
+    margin: 0;
+    padding: 0 5vw;
+
+    background-color: var(--color-secondary);
+}
+
+.footer-left {
+    margin: 0;
+    padding: 0;
+}
+
+.footer-right {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5vw;
+
+    margin: 0;
+    padding: 0;
+
+    color: var(--color-cream);
+}
+
+.footer-right img {
+    width: 1.25em;
+    height: 1.25em;
+}
+
+.footer p {
+    display: block;
+    line-height: 1;
+    color: var(--color-cream);
+}
+
+/* -----------------------
+       General Pages
+----------------------- */
+
+section {
+    display: flex;
+    flex-direction: column;
+    gap: 3vh;
+
+    width: 100%;
+    min-height: calc(100dvh - var(--header-height) - var(--footer-height));
+    height: auto;
+
+    justify-content: center;
+    align-items: center;
+
+    margin: 0;
+    padding: 3dvh 5vw;
+}
